@@ -2002,8 +2002,8 @@
         state.lastFrameTime = now;
 
         if (state.running) {
-          // Duración base de 1 ciclo visual = 1.65s a velocidad 1x
-          const cycleFrequency = (1 / 1.65) * state.speed;
+          // Duración base de 1 ciclo visual = 3.00s a velocidad 1x
+          const cycleFrequency = (1 / 3.00) * state.speed;
           state.phaseProgress += dt * cycleFrequency;
 
           if (state.phaseProgress >= 1.0) {
