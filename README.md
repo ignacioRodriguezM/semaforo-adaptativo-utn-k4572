@@ -100,6 +100,7 @@ Para verificar todas las capacidades del modelo en menos de un minuto desde el e
 ## 6. Estructura del Repositorio
 
 ```text
-├── index.html   # Aplicación web autocontenida (Interfaz HMI, motor físico-matemático y osciloscopios Canvas 2D)
+├── index.html   # Aplicación web autocontenida 
+                 (Interfaz HMI, motor físico-matemático y osciloscopios Canvas 2D)
 └── README.md    # Documentación técnica y guía de evaluación para la cátedra
 ```
