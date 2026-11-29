@@ -11,12 +11,17 @@
 
 ---
 
-## Acceso Directo al Simulador Web (GitHub Pages)
+## Acceso Directo al Simulador Web y Codigo fuente
+
+- **Simulador interactivo en vivo (GitHub Pages):** https://ignaciorodriguezm.github.io/semaforo-adaptativo-utn-k4572/
+- **Repositorio público del código fuente (GitHub):** https://github.com/ignacioRodriguezM/semaforo-adaptativo-utn-k4572
+
+### Instrucciones de acceso y recursos necesarios
 
 Para facilitar la evaluación sin necesidad de instalar entornos, compiladores ni dependencias externas, el simulador se encuentra desplegado y ejecutable directamente desde el navegador a través de **GitHub Pages**:
 
-> **Enlace de ejecución en vivo:** `(https://ignaciorodriguezm.github.io/semaforo-adaptativo-utn-k4572/)`  
-
+- **Acceso online:** Ingresar directamente al enlace de GitHub Pages desde cualquier navegador web moderno (Google Chrome, Microsoft Edge, Firefox o Safari) con soporte HTML5/JavaScript.
+- **Ejecución local (opcional):** Descargar o clonar el repositorio y abrir el archivo `index.html` con doble clic en el navegador.
 
 El sistema corre íntegramente del lado del cliente en tiempo real a $60\text{ FPS}$, integrando la animación física de la intersección vial, un tablero de control convencional, el diagrama de bloques con telemetría instantánea y un osciloscopio de **6 señales sincronizadas**.
 
