@@ -211,12 +211,45 @@
             <span id="activeDisturbanceCount" class="text-[11px] font-mono text-slate-400">Sin perturbación</span>
           </div>
 
+          <!-- Perillas de Amplitud y Duración de Perturbación -->
+          <div class="flex flex-col gap-2 mb-2.5">
+            <!-- Amplitud Hora Pico -->
+            <div class="p-2.5 rounded-xl bg-slate-900/75 border border-slate-800/90">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="numDistAmp" class="text-[11px] font-semibold text-amber-300">
+                  Amplitud Hora Pico
+                </label>
+                <div class="flex items-center gap-1">
+                  <input id="numDistAmp" type="number" min="5" max="80" step="1" value="25"
+                    class="w-14 px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-700 text-right font-mono text-xs font-bold text-amber-300 focus:border-amber-400 outline-none" />
+                  <span class="text-[10px] font-mono text-slate-400">a/ciclo</span>
+                </div>
+              </div>
+              <input id="sliderDistAmp" type="range" min="5" max="80" step="1" value="25" class="w-full" />
+            </div>
+
+            <!-- Duración en Ciclos -->
+            <div class="p-2.5 rounded-xl bg-slate-900/75 border border-slate-800/90">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="numDistDur" class="text-[11px] font-semibold text-rose-300">
+                  Duración Perturbación
+                </label>
+                <div class="flex items-center gap-1">
+                  <input id="numDistDur" type="number" min="1" max="25" step="1" value="3"
+                    class="w-14 px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-700 text-right font-mono text-xs font-bold text-rose-300 focus:border-rose-400 outline-none" />
+                  <span class="text-[10px] font-mono text-slate-400">ciclos</span>
+                </div>
+              </div>
+              <input id="sliderDistDur" type="range" min="1" max="25" step="1" value="3" class="w-full" />
+            </div>
+          </div>
+
           <div class="flex flex-col gap-2">
             <button id="btnHoraPico" type="button"
               class="w-full py-2.5 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 text-amber-200 text-xs font-semibold flex items-center justify-between transition cursor-pointer">
               <span class="flex items-center gap-2">
                 <span class="text-base">🚗</span>
-                <span>Perturbación: Hora Pico (+25 autos)</span>
+                <span id="labelHoraPico">Hora Pico (+25 a/c • 3c)</span>
               </span>
               <span id="badgeHoraPico" class="px-2 py-0.5 rounded-md bg-slate-900 font-mono text-[11px] text-amber-400 border border-amber-500/30">INYECTAR</span>
             </button>
@@ -225,7 +258,7 @@
               class="w-full py-2.5 px-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/40 text-indigo-200 text-xs font-semibold flex items-center justify-between transition cursor-pointer">
               <span class="flex items-center gap-2">
                 <span class="text-base">🌧️</span>
-                <span>Perturbación: Lluvia / Accidente</span>
+                <span id="labelLluvia">Lluvia / Accidente (3c)</span>
               </span>
               <span id="badgeLluvia" class="px-2 py-0.5 rounded-md bg-slate-900 font-mono text-[11px] text-indigo-300 border border-indigo-500/30">INYECTAR</span>
             </button>
@@ -362,7 +395,7 @@
             <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
             </svg>
-            Conectividad IoT &amp; Shell Edge
+            Conectividad IoT & Shell Edge
           </h2>
           <span id="iotLatencyTag" class="text-[11px] font-mono text-emerald-400">RTT: 18ms</span>
         </div>
@@ -398,7 +431,7 @@
           <div>
             <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-              Planta Física: Intersección Vehicular &amp; Magnetómetros de Calzada
+              Planta Física: Intersección Vehicular & Magnetómetros de Calzada
             </h2>
             <p class="text-xs text-slate-400 mt-0.5">
               Modelo Av. del Libertador • Sensores inductivos subterráneos H(s) y actuador semafórico LED Ga(s)
@@ -715,6 +748,10 @@
         ki: 0.25,                      // Ganancia Integral [s/(auto*ciclo)]
         baseFlow: 10,                  // Flujo vehicular base [autos/ciclo]
 
+        // Parámetros configurables del Generador de Perturbaciones
+        horaPicoAmplitude: 25,         // Amplitud Hora Pico [autos/ciclo]
+        disturbanceDuration: 3,        // Duración de la perturbación inyectada [ciclos]
+
         // Estado interno del controlador y planta
         queue: 15.0,                   // C(t) longitud de cola medida [autos]
         prevError: 0.0,                // E(t-1) para cálculo derivativo
@@ -772,9 +809,16 @@
         speedBtns: document.querySelectorAll('.speed-btn'),
         btnReset: document.getElementById('btnReset'),
 
+        numDistAmp: document.getElementById('numDistAmp'),
+        sliderDistAmp: document.getElementById('sliderDistAmp'),
+        numDistDur: document.getElementById('numDistDur'),
+        sliderDistDur: document.getElementById('sliderDistDur'),
+
         btnHoraPico: document.getElementById('btnHoraPico'),
+        labelHoraPico: document.getElementById('labelHoraPico'),
         badgeHoraPico: document.getElementById('badgeHoraPico'),
         btnLluvia: document.getElementById('btnLluvia'),
+        labelLluvia: document.getElementById('labelLluvia'),
         badgeLluvia: document.getElementById('badgeLluvia'),
         activeDisturbanceCount: document.getElementById('activeDisturbanceCount'),
 
@@ -863,8 +907,14 @@
         }, 3200);
       }
 
+      // Actualiza las etiquetas de los botones de perturbación según las perillas
+      function updateDisturbanceLabelsUI() {
+        dom.labelHoraPico.textContent = `Hora Pico (+${state.horaPicoAmplitude} a/c • ${state.disturbanceDuration}c)`;
+        dom.labelLluvia.textContent = `Lluvia / Accidente (${state.disturbanceDuration}c)`;
+      }
+
       // Sincroniza un par (input numérico + range slider) con validación segura
-      function bindParamPair(numEl, sliderEl, min, max, stateKey) {
+      function bindParamPair(numEl, sliderEl, min, max, stateKey, onChangeCallback = null) {
         const updateVal = (raw) => {
           let val = parseFloat(raw);
           if (Number.isNaN(val)) return;
@@ -872,6 +922,7 @@
           state[stateKey] = val;
           numEl.value = val;
           sliderEl.value = val;
+          if (onChangeCallback) onChangeCallback();
           evaluateImmediateControlPreview();
         };
         sliderEl.addEventListener('input', (e) => updateVal(e.target.value));
@@ -1023,7 +1074,7 @@
         // 1. Calcular Perturbaciones Externas D(t) [autos/ciclo]
         let surgeCars = 0;
         if (state.horaPicoRemaining > 0) {
-          surgeCars = 25;
+          surgeCars = state.horaPicoAmplitude;
           state.horaPicoRemaining -= 1;
         }
 
@@ -1105,7 +1156,7 @@
         state.prevError = error;
 
         // 5. Dinámica de la Planta Gp(s): Evacuación vehicular durante el tiempo de verde U(t)
-        // Tasa base calibrada: 30s de verde evacúan ~12.5 autos (capacidad nominal ligeramente superior al flujo base de 10 a/c)
+        // Tasa base calibrada: 30s de verde evacúan ~10.2 autos (equilibra el flujo base de 10 a/c)
         const dischargeRate = 0.34 * evacuationEfficiency;
         const maxEvacuated = greenCmd * dischargeRate;
         const actualEvacuated = Math.min(queueBeforeGreen, maxEvacuated);
@@ -2030,6 +2081,10 @@
         bindParamPair(dom.numKi, dom.sliderKi, 0.0, 1.5, 'ki');
         bindParamPair(dom.numBaseFlow, dom.sliderBaseFlow, 2, 25, 'baseFlow');
 
+        // Sincronizar perillas de Amplitud y Duración de Perturbaciones
+        bindParamPair(dom.numDistAmp, dom.sliderDistAmp, 5, 80, 'horaPicoAmplitude', updateDisturbanceLabelsUI);
+        bindParamPair(dom.numDistDur, dom.sliderDistDur, 1, 25, 'disturbanceDuration', updateDisturbanceLabelsUI);
+
         // Selector de tipo de controlador
         dom.controllerSelect.addEventListener('change', (e) => {
           state.controllerType = e.target.value;
@@ -2069,18 +2124,18 @@
         // Botón Reiniciar Sistema
         dom.btnReset.addEventListener('click', resetSimulation);
 
-        // Botón Perturbación: Hora Pico (+25 autos)
+        // Botón Perturbación: Hora Pico (amplitud y duración configurables)
         dom.btnHoraPico.addEventListener('click', () => {
-          state.horaPicoRemaining = 3; // Inyecta oleada durante 3 ciclos
+          state.horaPicoRemaining = state.disturbanceDuration;
           updateDisturbanceButtonsUI();
-          showToast('Perturbación inyectada: Hora Pico (+25 autos/ciclo por 3 ciclos).');
+          showToast(`Perturbación inyectada: Hora Pico (+${state.horaPicoAmplitude} autos/ciclo por ${state.disturbanceDuration} ciclos).`);
         });
 
-        // Botón Perturbación: Lluvia / Accidente
+        // Botón Perturbación: Lluvia / Accidente (duración configurable)
         dom.btnLluvia.addEventListener('click', () => {
-          state.lluviaRemaining = 6; // Reduce capacidad de evacuación durante 6 ciclos
+          state.lluviaRemaining = state.disturbanceDuration;
           updateDisturbanceButtonsUI();
-          showToast('Perturbación inyectada: Lluvia / Accidente (eficiencia vial reducida).');
+          showToast(`Perturbación inyectada: Lluvia / Accidente (eficiencia al 42% por ${state.disturbanceDuration} ciclos).`);
         });
 
         // Switch Corte de Internet (Modo Edge Local)
@@ -2098,6 +2153,7 @@
         dom.btnExportCsv.addEventListener('click', exportHistoryToCsv);
 
         // Arrancar estado inicial limpio
+        updateDisturbanceLabelsUI();
         updateControllerControlsState();
         resetSimulation();
         // Sobrescribir el toast inicial de reset
