@@ -2099,7 +2099,9 @@
           }
         }
 
-        renderIntersection(dt);
+        //renderIntersection(dt);
+        const animDt = state.running ? dt : 0;
+        renderIntersection(animDt);
         renderAllCharts();
 
         requestAnimationFrame(mainLoop);
@@ -2134,11 +2136,15 @@
           if (state.running) {
             dom.btnTogglePlay.className =
               'col-span-2 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 transition cursor-pointer';
+            dom.iconPlayPause.innerHTML =
+              '<path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />';
             dom.textPlayPause.textContent = 'Pausar Simulación';
             dom.simStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-led';
           } else {
             dom.btnTogglePlay.className =
               'col-span-2 py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-950/50 transition cursor-pointer';
+            dom.iconPlayPause.innerHTML =
+              '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />';
             dom.textPlayPause.textContent = 'Reanudar Simulación';
             dom.simStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
           }
