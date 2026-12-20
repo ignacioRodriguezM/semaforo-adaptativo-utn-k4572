@@ -427,7 +427,7 @@
     </aside>
 
     <!-- =========================================================================
-         ÁREAS 2 Y 3: INTERSECCIÓN FÍSICA, DIAGRAMA DE BLOQUES Y 6 SEÑALES
+         ÁREAS 2 Y 3: INTERSECCIÓN FÍSICA, DIAGRAMA DE BLOQUES Y 7 SEÑALES
          ========================================================================= -->
     <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4 lg:gap-5">
 
@@ -486,7 +486,7 @@
               Diagrama de Bloques de Lazo Cerrado (Telemetría Instantánea)
             </span>
             <span class="text-[11px] font-mono text-slate-400">
-              E(t) = C(t) - R(t) | Zona Normalidad: ±5 autos
+              E(t) = B(t) - R(t) | Zona Normalidad: ±5 autos
             </span>
           </div>
 
@@ -509,7 +509,7 @@
                 <span>→</span>
               </div>
               <div id="bdErr" class="text-sm sm:text-base font-bold text-amber-300 my-1">0.0 autos</div>
-              <div class="text-[10px] text-slate-400 truncate">C(t) - R(t)</div>
+              <div class="text-[10px] text-slate-400 truncate">B(t) - R(t)</div>
             </div>
 
             <!-- Bloque 3: Controlador Gc(s) -->
@@ -552,28 +552,28 @@
               <div class="text-[10px] text-slate-400 truncate">Planta Gp(s)</div>
             </div>
 
-            <!-- Bloque 7: Realimentación H(s) -->
+            <!-- Bloque 7: Realimentación H(s) -> B(t) -->
             <div class="col-span-2 sm:col-span-2 xl:col-span-1 p-2.5 rounded-xl bg-slate-900/90 border border-teal-500/40 flex flex-col justify-between">
               <div class="flex items-center justify-between text-[10px] text-teal-400 font-bold">
                 <span>SENSOR H(s)</span>
                 <span>↺</span>
               </div>
               <div id="bdFb" class="text-sm sm:text-base font-bold text-teal-300 my-1">15 pulsos</div>
-              <div class="text-[10px] text-slate-400 truncate">Magnetómetros</div>
+              <div class="text-[10px] text-slate-400 truncate">Salida B(t)</div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           ÁREA 3: REPRESENTACIÓN DE LAS 6 SEÑALES EN TIEMPO REAL (GRILLA 2x3)
+           ÁREA 3: REPRESENTACIÓN DE LAS 7 SEÑALES EN TIEMPO REAL
            ===================================================================== -->
       <section>
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
             <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-200">
-              Osciloscopio de Telemetría: 6 Señales del Lazo en Tiempo Real
+              Osciloscopio de Telemetría: 7 Señales del Lazo en Tiempo Real
             </h2>
           </div>
           <!-- Leyenda de Regímenes en Gráfica C(t) -->
@@ -593,7 +593,7 @@
           </div>
         </div>
 
-        <!-- Grilla 2x3 de Gráficos Canvas HTML5 -->
+        <!-- Grilla de Gráficos Canvas HTML5 (7 señales) -->
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
 
           <!-- SEÑAL 1: Referencia R(t) -->
@@ -603,7 +603,7 @@
                 <span class="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold">Señal 1 • Entrada</span>
                 <h3 class="text-xs sm:text-sm font-bold text-slate-100">Referencia R(t) <span class="text-slate-400 font-normal">[autos]</span></h3>
               </div>
-              <div id="valSig1" class="px-2.5 py-1 rounded-lg bg-cyan-950/70 border border-cyan-500/40 font-mono text-xs font-bold text-cyan-300">
+              <div id="valSig1" class="px-2.5 py-1 rounded-lg bg-cyan-950/70 border border-cyan-500/40 font-mono text-xs font-bold text-cyan-300 whitespace-nowrap">
                 15.0 autos
               </div>
             </div>
@@ -616,14 +616,14 @@
             </div>
           </article>
 
-          <!-- SEÑAL 2: Valor Medido / Variable Controlada C(t) -->
+          <!-- SEÑAL 2: Variable Controlada / Salida Planta C(t) -->
           <article class="bg-[#0c1322] border border-slate-800/90 rounded-2xl p-3.5 shadow-lg flex flex-col">
             <div class="flex items-start justify-between gap-2 mb-2">
               <div>
                 <span class="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-bold">Señal 2 • Salida Planta</span>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-100">Valor Medido C(t) <span class="text-slate-400 font-normal">[autos]</span></h3>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-100">Variable Controlada C(t) <span class="text-slate-400 font-normal">[autos]</span></h3>
               </div>
-              <div id="valSig2" class="px-2.5 py-1 rounded-lg bg-sky-950/70 border border-sky-500/40 font-mono text-xs font-bold text-sky-300">
+              <div id="valSig2" class="px-2.5 py-1 rounded-lg bg-sky-950/70 border border-sky-500/40 font-mono text-xs font-bold text-sky-300 whitespace-nowrap">
                 15.0 autos
               </div>
             </div>
@@ -636,19 +636,39 @@
             </div>
           </article>
 
-          <!-- SEÑAL 3: Perturbación Externa D(t) -->
+          <!-- SEÑAL 3: Señal de Realimentación B(t) (Salida Sensor H(s)) -->
           <article class="bg-[#0c1322] border border-slate-800/90 rounded-2xl p-3.5 shadow-lg flex flex-col">
             <div class="flex items-start justify-between gap-2 mb-2">
               <div>
-                <span class="text-[10px] font-mono uppercase tracking-wider text-rose-400 font-bold">Señal 3 • Carga Externa</span>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-100">Perturbación D(t) <span class="text-slate-400 font-normal">[autos/ciclo]</span></h3>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-teal-400 font-bold">Señal 3 • Realimentación H(s)</span>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-100">Señal Realimentada B(t) <span class="text-slate-400 font-normal">[pulsos]</span></h3>
               </div>
-              <div id="valSig3" class="px-2.5 py-1 rounded-lg bg-rose-950/70 border border-rose-500/40 font-mono text-xs font-bold text-rose-300">
-                0.0 a/c
+              <div id="valSig3" class="px-2.5 py-1 rounded-lg bg-teal-950/70 border border-teal-500/40 font-mono text-xs font-bold text-teal-300 whitespace-nowrap">
+                15.0 pulsos
               </div>
             </div>
             <div class="relative w-full h-[175px] rounded-xl bg-[#070b14] border border-slate-800/80 overflow-hidden">
               <canvas id="chart3" class="w-full h-full block"></canvas>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+              <span>Salida H(s) • 1 pulso = 1 auto</span>
+              <span class="text-sky-400">--- Salida Real C(t)</span>
+            </div>
+          </article>
+
+          <!-- SEÑAL 4: Perturbación Externa D(t) -->
+          <article class="bg-[#0c1322] border border-slate-800/90 rounded-2xl p-3.5 shadow-lg flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-rose-400 font-bold">Señal 4 • Carga Externa</span>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-100">Perturbación D(t) <span class="text-slate-400 font-normal">[autos/ciclo]</span></h3>
+              </div>
+              <div id="valSig4" class="px-2.5 py-1 rounded-lg bg-rose-950/70 border border-rose-500/40 font-mono text-xs font-bold text-rose-300 whitespace-nowrap">
+                0.0 a/c
+              </div>
+            </div>
+            <div class="relative w-full h-[175px] rounded-xl bg-[#070b14] border border-slate-800/80 overflow-hidden">
+              <canvas id="chart4" class="w-full h-full block"></canvas>
             </div>
             <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400 font-mono">
               <span>Hora Pico / Clima Adverso</span>
@@ -656,59 +676,59 @@
             </div>
           </article>
 
-          <!-- SEÑAL 4: Señal de Error E(t) = C(t) - R(t) -->
+          <!-- SEÑAL 5: Señal de Error E(t) = B(t) - R(t) -->
           <article class="bg-[#0c1322] border border-slate-800/90 rounded-2xl p-3.5 shadow-lg flex flex-col">
             <div class="flex items-start justify-between gap-2 mb-2">
               <div>
-                <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold">Señal 4 • Comparador</span>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold">Señal 5 • Comparador</span>
                 <h3 class="text-xs sm:text-sm font-bold text-slate-100">Señal de Error E(t) <span class="text-slate-400 font-normal">[autos]</span></h3>
               </div>
-              <div id="valSig4" class="px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-500/40 font-mono text-xs font-bold text-amber-300">
+              <div id="valSig5" class="px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-500/40 font-mono text-xs font-bold text-amber-300 whitespace-nowrap">
                 0.0 autos
-              </div>
-            </div>
-            <div class="relative w-full h-[175px] rounded-xl bg-[#070b14] border border-slate-800/80 overflow-hidden">
-              <canvas id="chart4" class="w-full h-full block"></canvas>
-            </div>
-            <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400 font-mono">
-              <span>E(t) = C(t) - R(t)</span>
-              <span class="text-emerald-400">Banda ±5 autos</span>
-            </div>
-          </article>
-
-          <!-- SEÑAL 5: Derivativo Dinámico Ud(t) = Kd * de(t)/dt -->
-          <article class="bg-[#0c1322] border border-slate-800/90 rounded-2xl p-3.5 shadow-lg flex flex-col">
-            <div class="flex items-start justify-between gap-2 mb-2">
-              <div>
-                <span class="text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold">Señal 5 • Anticipación</span>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-100">Derivativo Dinámico Ud(t) <span class="text-slate-400 font-normal">[s]</span></h3>
-              </div>
-              <div id="valSig5" class="px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-500/40 font-mono text-xs font-bold text-purple-300">
-                0.00 s
               </div>
             </div>
             <div class="relative w-full h-[175px] rounded-xl bg-[#070b14] border border-slate-800/80 overflow-hidden">
               <canvas id="chart5" class="w-full h-full block"></canvas>
             </div>
             <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400 font-mono">
-              <span>Ud(t) = Kd · de(t)/dt</span>
-              <span id="sig5StatusLabel" class="text-purple-400">Activo en PD/PID</span>
+              <span>E(t) = B(t) - R(t)</span>
+              <span class="text-emerald-400">Banda ±5 autos</span>
             </div>
           </article>
 
-          <!-- SEÑAL 6: Señal del Controlador / Actuación U(t) -->
+          <!-- SEÑAL 6: Derivativo Dinámico Ud(t) = Kd * de(t)/dt -->
           <article class="bg-[#0c1322] border border-slate-800/90 rounded-2xl p-3.5 shadow-lg flex flex-col">
             <div class="flex items-start justify-between gap-2 mb-2">
               <div>
-                <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">Señal 6 • Mando Actuador</span>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-100">Actuación U(t) <span class="text-slate-400 font-normal">[seg verde]</span></h3>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold">Señal 6 • Anticipación</span>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-100">Derivativo Dinámico Ud(t) <span class="text-slate-400 font-normal">[s]</span></h3>
               </div>
-              <div id="valSig6" class="px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/40 font-mono text-xs font-bold text-emerald-300">
-                30.0 s
+              <div id="valSig6" class="px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-500/40 font-mono text-xs font-bold text-purple-300 whitespace-nowrap">
+                0.00 s
               </div>
             </div>
             <div class="relative w-full h-[175px] rounded-xl bg-[#070b14] border border-slate-800/80 overflow-hidden">
               <canvas id="chart6" class="w-full h-full block"></canvas>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+              <span>Ud(t) = Kd · de(t)/dt</span>
+              <span id="sig6StatusLabel" class="text-purple-400">Activo en PD/PID</span>
+            </div>
+          </article>
+
+          <!-- SEÑAL 7: Señal del Controlador / Actuación U(t) -->
+          <article class="md:col-span-2 xl:col-span-3 bg-[#0c1322] border border-slate-800/90 rounded-2xl p-3.5 shadow-lg flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">Señal 7 • Mando Actuador</span>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-100">Actuación U(t) <span class="text-slate-400 font-normal">[seg verde]</span></h3>
+              </div>
+              <div id="valSig7" class="px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/40 font-mono text-xs font-bold text-emerald-300 whitespace-nowrap">
+                30.0 s
+              </div>
+            </div>
+            <div class="relative w-full h-[175px] rounded-xl bg-[#070b14] border border-slate-800/80 overflow-hidden">
+              <canvas id="chart7" class="w-full h-full block"></canvas>
             </div>
             <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400 font-mono">
               <span>Saturación: 15s – 60s</span>
@@ -762,16 +782,17 @@
         disturbanceDuration: 3,        // Duración de la perturbación inyectada [ciclos]
 
         // Estado interno del controlador y planta
-        queue: 15.0,                   // C(t) longitud de cola medida [autos]
+        queue: 15.0,                   // C(t) longitud de cola real en planta [autos]
+        feedback: 15.0,                // B(t) señal realimentada salida de H(s) [pulsos ≡ autos]
         prevError: 0.0,                // E(t-1) para cálculo derivativo
         integralError: 0.0,            // Acumulador integral con anti-windup
         udFiltered: 0.0,               // Acción derivativa suavizada [s]
         upCurrent: 0.0,                // Acción proporcional actual [s]
         uiCurrent: 0.0,                // Acción integral actual [s]
         greenTime: 30.0,               // U(t) tiempo de luz verde asignado [s]
-        error: 0.0,                    // E(t) = C(t) - R(t) [autos]
+        error: 0.0,                    // E(t) = B(t) - R(t) [autos]
         disturbance: 0.0,              // D(t) magnitud equivalente de perturbación [autos/ciclo]
-        regime: 'ESTABLE',             // 'ESTABLE' | 'TRANSITORIO' | 'SATURACION'
+        regime: 'ESTABLE',             // 'ESTABLE' | 'TRANSITORIO' | 'SATURACION' | 'FALLA_SISTEMA'
 
         // Perturbaciones temporales activas (duración en ciclos)
         horaPicoRemaining: 0,
@@ -795,7 +816,7 @@
 
       // Descripciones pedagógicas según la ley de control elegida
       const CONTROLLER_DESCRIPTIONS = {
-        OPEN: 'Semáforo convencional de tiempos fijos. Ignora la señal de realimentación H(s) y mantiene U(t) = Tiempo Base sin corregir perturbaciones.',
+        OPEN: 'Semáforo convencional de tiempos fijos. Ignora la señal de realimentación B(t) proveniente de H(s) y mantiene U(t) = Tiempo Base sin corregir perturbaciones.',
         P: 'Control Proporcional puro: ajusta la luz verde proporcionalmente al error E(t). Puede presentar error remanente en estado estable ante cargas altas.',
         PD: 'Control Proporcional-Derivativo (TFI): combina respuesta proporcional con anticipación derivativa Ud(t) = Kd·de/dt para frenar picos súbitos de tránsito.',
         PI: 'Control Proporcional-Integral: la acción integral Ki·∫E(t)dt elimina el error en estado estacionario frente a aumentos sostenidos de caudal.',
@@ -892,8 +913,9 @@
         valSig3: document.getElementById('valSig3'),
         valSig4: document.getElementById('valSig4'),
         valSig5: document.getElementById('valSig5'),
-        sig5StatusLabel: document.getElementById('sig5StatusLabel'),
         valSig6: document.getElementById('valSig6'),
+        sig6StatusLabel: document.getElementById('sig6StatusLabel'),
+        valSig7: document.getElementById('valSig7'),
 
         charts: [
           document.getElementById('chart1'),
@@ -901,7 +923,8 @@
           document.getElementById('chart3'),
           document.getElementById('chart4'),
           document.getElementById('chart5'),
-          document.getElementById('chart6')
+          document.getElementById('chart6'),
+          document.getElementById('chart7')
         ],
 
         toastNotification: document.getElementById('toastNotification'),
@@ -968,8 +991,8 @@
         dom.statusKd.className = useD
           ? 'text-[10px] font-mono px-1.5 py-0.2 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30'
           : 'text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700';
-        dom.sig5StatusLabel.textContent = useD ? 'Activo en PD/PID' : 'Inactivo (Kd = 0)';
-        dom.sig5StatusLabel.className = useD ? 'text-purple-400' : 'text-slate-500';
+        dom.sig6StatusLabel.textContent = useD ? 'Activo en PD/PID' : 'Inactivo (Kd = 0)';
+        dom.sig6StatusLabel.className = useD ? 'text-purple-400' : 'text-slate-500';
 
         // Configurar Ki
         dom.numKi.disabled = !useI;
@@ -1070,27 +1093,32 @@
       }
 
       // =========================================================================
-      // 4. MODELO MATEMÁTICO DE LA PLANTA Y CONTROLADOR (P / PD / PI / PID)
+      // 4. MODELO MATEMÁTICO DE LA PLANTA, SENSOR H(s) Y CONTROLADOR (P/PD/PI/PID)
       // =========================================================================
+      // Bloque de realimentación H(s): ganancia unitaria nominal (1 pulso = 1 auto), 0 en falla
+      function computeFeedback(realQueue) {
+        return state.sensorFault ? 0.0 : realQueue;
+      }
+
       function evaluateImmediateControlPreview() {
-        // Recalcula el error inmediato al mover R(t) para reflejar régimen transitorio al instante
-        const measuredQueue = state.sensorFault ? 0 : state.queue;
-        state.error = measuredQueue - state.setpoint;
-        classifyRegime(state.error, state.udFiltered, state.queue, state.greenTime);
+        // Recalcula B(t) y E(t) = B(t) - R(t) al instante ante cambios de R(t) o falla de H(s)
+        state.feedback = computeFeedback(state.queue);
+        state.error = state.feedback - state.setpoint;
+        classifyRegime(state.error, state.udFiltered, state.queue);
         updateTelemetryDOM();
       }
 
-      function classifyRegime(err, ud, queue, greenTime) {
-  if (state.sensorFault) {
-    state.regime = 'FALLA_SISTEMA';
-  } else if (queue >= SATURATION_QUEUE) {
-    state.regime = 'SATURACION';
-  } else if (Math.abs(err) > NORMALITY_BAND || Math.abs(ud) > 1.8) {
-    state.regime = 'TRANSITORIO';
-  } else {
-    state.regime = 'ESTABLE';
-  }
-}
+      function classifyRegime(err, ud, queue) {
+        if (state.sensorFault) {
+          state.regime = 'FALLA_SISTEMA';
+        } else if (queue >= SATURATION_QUEUE) {
+          state.regime = 'SATURACION';
+        } else if (Math.abs(err) > NORMALITY_BAND || Math.abs(ud) > 1.8) {
+          state.regime = 'TRANSITORIO';
+        } else {
+          state.regime = 'ESTABLE';
+        }
+      }
 
       // Ejecuta un paso discreto de control (1 ciclo semafórico completo)
       function stepSimulationCycle() {
@@ -1123,8 +1151,8 @@
         // Cola acumulada antes de la evacuación del ciclo
         const queueBeforeGreen = state.queue + arrivals;
 
-        // 3. Medición por Magnetómetros H(s) y Comparador E(t) = C_medida(t) - R(t)
-        const measuredBefore = state.sensorFault ? 0 : state.queue;
+        // 3. Medición por Magnetómetros H(s) -> B(t) y Comparador E(t) = B(t) - R(t)
+        const measuredBefore = computeFeedback(state.queue);
         const error = measuredBefore - state.setpoint;
         state.error = error;
 
@@ -1187,16 +1215,16 @@
         const maxEvacuated = greenCmd * dischargeRate;
         const actualEvacuated = Math.min(queueBeforeGreen, maxEvacuated);
 
-        // Longitud de cola resultante al final del ciclo C(t)
+        // Longitud de cola real resultante al final del ciclo C(t)
         state.queue = Math.max(0, queueBeforeGreen - actualEvacuated);
 
-        // Recalcular error post-evacuación para evaluación de estado estable
-        const measuredAfter = state.sensorFault ? 0 : state.queue;
-        const postCycleError = measuredAfter - state.setpoint;
+        // Actualizar señal realimentada B(t) = H(s)·C(t) y error post-evacuación E(t) = B(t) - R(t)
+        state.feedback = computeFeedback(state.queue);
+        const postCycleError = state.feedback - state.setpoint;
         state.error = postCycleError;
 
         // 6. Clasificación del Régimen de Respuesta
-        classifyRegime(postCycleError, ud, state.queue, greenCmd);
+        classifyRegime(postCycleError, ud, state.queue);
 
         // 7. Gestión de Buffer IoT si hay corte de Internet
         if (state.internetCut) {
@@ -1205,7 +1233,7 @@
           state.edgeBufferedPackets = 0;
         }
 
-        // 8. Registrar muestra en el historial de las 6 señales
+        // 8. Registrar muestra en el historial de las 7 señales
         recordHistorySample();
 
         // Actualizar UI y visuales
@@ -1216,14 +1244,14 @@
       }
 
       function recordHistorySample() {
-        const measuredQueue = state.sensorFault ? 0 : state.queue;
         state.history.push({
           t: state.cycle,
           controller: state.controllerType,
           edgeOffline: state.internetCut,
           regime: state.regime,
           R: Number(state.setpoint.toFixed(2)),
-          C: Number(measuredQueue.toFixed(2)),
+          C: Number(state.queue.toFixed(2)),
+          B: Number(state.feedback.toFixed(2)),
           D: Number(state.disturbance.toFixed(2)),
           E: Number(state.error.toFixed(2)),
           Ud: Number(state.udFiltered.toFixed(2)),
@@ -1239,17 +1267,15 @@
       // 5. ACTUALIZACIÓN DE TELEMETRÍA EN EL DOM (BADGES, BLOQUES Y VALORES)
       // =========================================================================
       function updateTelemetryDOM() {
-        const measuredQueue = state.sensorFault ? 0 : state.queue;
         dom.headerCycleClock.textContent = `t = ${state.cycle}`;
 
         // Badge de Régimen de Respuesta
         if (state.regime === 'FALLA_SISTEMA') {
-  dom.regimeBadge.className =
-    'px-4 py-2 rounded-xl bg-rose-500/20 border border-rose-500/80 text-rose-200 flex items-center gap-2.5 shadow-lg shadow-rose-950/50 transition-all duration-300';
-  dom.regimeDot.className = 'w-3 h-3 rounded-full bg-rose-500 animate-led';
-  dom.regimeText.textContent = 'FALLA EN EL SISTEMA';
-}
-        else if (state.regime === 'TRANSITORIO') {
+          dom.regimeBadge.className =
+            'px-4 py-2 rounded-xl bg-rose-500/20 border border-rose-500/80 text-rose-200 flex items-center gap-2.5 shadow-lg shadow-rose-950/50 transition-all duration-300';
+          dom.regimeDot.className = 'w-3 h-3 rounded-full bg-rose-500 animate-led';
+          dom.regimeText.textContent = 'FALLA EN EL SISTEMA';
+        } else if (state.regime === 'TRANSITORIO') {
           dom.regimeBadge.className =
             'px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/70 text-amber-200 flex items-center gap-2.5 shadow-lg shadow-amber-950/40 transition-all duration-300';
           dom.regimeDot.className = 'w-3 h-3 rounded-full bg-amber-400 animate-led';
@@ -1282,16 +1308,17 @@
         dom.bdAct.textContent = `${state.greenTime.toFixed(1)} s`;
         dom.bdDist.textContent = `+${state.disturbance.toFixed(0)} a/c`;
         dom.bdOut.textContent = `${state.queue.toFixed(1)} autos`;
-        dom.bdFb.textContent = `${Math.round(measuredQueue)} pulsos`;
+        dom.bdFb.textContent = `${Math.round(state.feedback)} pulsos`;
 
-        // Valores actuales de las 6 señales
+        // Valores actuales de las 7 señales
         dom.valSig1.textContent = `${state.setpoint.toFixed(1)} autos`;
-        dom.valSig2.textContent = `${measuredQueue.toFixed(1)} autos`;
-        dom.valSig3.textContent = `${state.disturbance.toFixed(1)} a/c`;
-        dom.valSig4.textContent = `${errSign}${state.error.toFixed(1)} autos`;
+        dom.valSig2.textContent = `${state.queue.toFixed(1)} autos`;
+        dom.valSig3.textContent = `${state.feedback.toFixed(1)} pulsos`;
+        dom.valSig4.textContent = `${state.disturbance.toFixed(1)} a/c`;
+        dom.valSig5.textContent = `${errSign}${state.error.toFixed(1)} autos`;
         const udSign = state.udFiltered > 0 ? '+' : '';
-        dom.valSig5.textContent = `${udSign}${state.udFiltered.toFixed(2)} s`;
-        dom.valSig6.textContent = `${state.greenTime.toFixed(1)} s`;
+        dom.valSig6.textContent = `${udSign}${state.udFiltered.toFixed(2)} s`;
+        dom.valSig7.textContent = `${state.greenTime.toFixed(1)} s`;
       }
 
       // =========================================================================
@@ -1381,7 +1408,7 @@
 
         // Actualizar texto HUD de fase
         if (lightState === 'RED') {
-          dom.hudLightPhase.textContent = 'ROJO (Midendo Cola)';
+          dom.hudLightPhase.textContent = 'ROJO (Midiendo Cola)';
           dom.hudLightPhase.className = 'font-bold text-rose-400 ml-1';
         } else if (lightState === 'GREEN') {
           const remSec = Math.max(0, state.greenTime * (1 - (state.phaseProgress - 0.42) / 0.48));
@@ -1724,7 +1751,7 @@
       }
 
       // =========================================================================
-      // 7. RENDERIZADO DE LAS 6 SEÑALES EN TIEMPO REAL (OSCILOSCOPIOS CANVAS)
+      // 7. RENDERIZADO DE LAS 7 SEÑALES EN TIEMPO REAL (OSCILOSCOPIOS CANVAS)
       // =========================================================================
       function drawSignalChart(canvas, config) {
         const { ctx, w, h, dpr } = resizeCanvasToDisplaySize(canvas);
@@ -1797,7 +1824,7 @@
           }
         }
 
-        // 2. Banda de normalidad ±5 autos (para Señal 4: Error E(t))
+        // 2. Banda de normalidad ±5 autos (para Señal 5: Error E(t))
         if (config.showNormalityBand) {
           const yTop = Math.max(padT, toY(NORMALITY_BAND));
           const yBot = Math.min(padT + plotH, toY(-NORMALITY_BAND));
@@ -1807,7 +1834,7 @@
           }
         }
 
-        // 3. Líneas de saturación superior/inferior (para Señal 6: Actuación U(t))
+        // 3. Líneas de saturación superior/inferior (para Señal 7: Actuación U(t))
         if (config.saturationBounds) {
           ctx.save();
           ctx.strokeStyle = 'rgba(244, 63, 94, 0.45)';
@@ -1873,10 +1900,10 @@
           ctx.fillText(`t=${data[0].t}`, padL + plotW * 0.5, padT + plotH + 5);
         }
 
-        // 5. Línea de referencia punteada R(t) superpuesta en Señal 2
+        // 5. Línea de referencia punteada superpuesta (R(t) en C(t), y C(t) en B(t))
         if (config.refKey && data.length > 1) {
           ctx.save();
-          ctx.strokeStyle = '#22d3ee';
+          ctx.strokeStyle = config.refStroke || '#22d3ee';
           ctx.setLineDash([5, 4]);
           ctx.lineWidth = 1.6;
           ctx.beginPath();
@@ -1953,12 +1980,23 @@
         {
           key: 'C',
           refKey: 'R',
+          refStroke: '#22d3ee',
           stroke: '#38bdf8',
           fillTop: 'rgba(56, 189, 248, 0.20)',
           hardMin: 0,
           maxCeil: 35,
           minSpan: 15,
           showRegimeBands: true
+        },
+        {
+          key: 'B',
+          refKey: 'C',
+          refStroke: '#38bdf8',
+          stroke: '#2dd4bf',
+          fillTop: 'rgba(45, 212, 191, 0.20)',
+          hardMin: 0,
+          maxCeil: 35,
+          minSpan: 15
         },
         {
           key: 'D',
@@ -1998,7 +2036,7 @@
       ];
 
       function renderAllCharts() {
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < CHART_CONFIGS.length; i++) {
           drawSignalChart(dom.charts[i], CHART_CONFIGS[i]);
         }
       }
@@ -2018,7 +2056,8 @@
           'Modo_Red_IoT',
           'Regimen_Respuesta',
           'Referencia_R_autos',
-          'Medida_C_autos',
+          'Salida_Real_C_autos',
+          'Realimentacion_B_pulsos',
           'Perturbacion_D_autos_ciclo',
           'Error_E_autos',
           'Derivativo_Ud_seg',
@@ -2032,6 +2071,7 @@
           row.regime,
           row.R,
           row.C,
+          row.B,
           row.D,
           row.E,
           row.Ud,
@@ -2059,19 +2099,20 @@
       function resetSimulation() {
         state.cycle = 0;
         state.phaseProgress = 0;
+        state.sensorFault = false;
         state.queue = state.setpoint;
+        state.feedback = computeFeedback(state.queue);
         state.prevError = 0;
         state.integralError = 0;
         state.udFiltered = 0;
         state.upCurrent = 0;
         state.uiCurrent = 0;
         state.greenTime = state.baseGreen;
-        state.error = 0;
+        state.error = state.feedback - state.setpoint;
         state.disturbance = 0;
         state.regime = 'ESTABLE';
         state.horaPicoRemaining = 0;
         state.lluviaRemaining = 0;
-        state.sensorFault = false;
         state.edgeBufferedPackets = 0;
         state.history = [];
 
@@ -2099,7 +2140,6 @@
           }
         }
 
-        //renderIntersection(dt);
         const animDt = state.running ? dt : 0;
         renderIntersection(animDt);
         renderAllCharts();
@@ -2187,8 +2227,8 @@
           evaluateImmediateControlPreview();
           showToast(
             state.sensorFault
-              ? 'Falla inyectada: Sensor Magnetómetro desconectado (H(s) = 0).'
-              : 'Sensor Magnetómetro restablecido.'
+              ? 'Falla inyectada: Sensor Magnetómetro desconectado (H(s) = 0, B(t) = 0).'
+              : 'Sensor Magnetómetro restablecido (B(t) = C(t)).'
           );
         });
 
